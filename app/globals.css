@@ -1,26 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
+/* ============================================================
+   DESIGN TOKENS (LIGHT & DARK THEMES) - MINIMALIST LINE TABLE
+   ============================================================ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --primary: #0a1f44;
+  --primary-light: #162d5c;
+  --accent: #1a5fe8;
+  --accent-hover: #1248c8;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-alt: #f9fafb;
+  --card-bg: #ffffff;
+  --text: #111827;
+  --text-muted: #6b7280;
+  --border: rgba(156, 163, 175, 0.5); /* Grey 50% opacity border line */
+  --nav-bg: rgba(255, 255, 255, 0.72);
+  --nav-border: rgba(156, 163, 175, 0.4);
+  --nav-text: #4b5563;
+  --nav-text-hover: #1a5fe8;
+  --nav-hover-bg: rgba(26, 95, 232, 0.08);
+  --card-shadow: none;
+  --card-shadow-hover: none;
+  --radius: 8px;
+  --radius-sm: 6px;
+  --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+[data-theme="dark"] {
+  --primary: #f8fafc;
+  --primary-light: #60a5fa;
+  --accent: #3b82f6;
+  --accent-hover: #60a5fa;
+  --bg: #090d16;
+  --surface: #090d16;
+  --surface-alt: #111827;
+  --card-bg: #090d16;
+  --text: #f3f4f6;
+  --text-muted: #9ca3af;
+  --border: rgba(100, 116, 139, 0.5); /* Grey 50% opacity border line */
+  --nav-bg: rgba(9, 13, 22, 0.72);
+  --nav-border: rgba(100, 116, 139, 0.4);
+  --nav-text: #cbd5e1;
+  --nav-text-hover: #60a5fa;
+  --nav-hover-bg: rgba(59, 130, 246, 0.12);
+  --card-shadow: none;
+  --card-shadow-hover: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ============================================================
+   ULTRA-SMOOTH THEME TRANSITION & MINIMALIST BASE
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+section, div, header, nav, footer, form, input, textarea, button, a, table, tr, td, th {
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ============================================================
+   UTILITIES & CLEAN LAYOUT
+   ============================================================ */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 72px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-alt {
+  background: var(--bg);
+}
+
+.section-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 6px;
+  letter-spacing: -0.02em;
+}
+
+.section-title span {
+  color: var(--accent);
+}
+
+.section-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-bottom: 40px;
+}
+
+.title-divider {
+  width: 36px;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 2px;
+  margin: 10px 0 14px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  transition: all var(--transition);
+  font-family: inherit;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #ffffff !important;
+  border-color: var(--accent);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid var(--border);
+}
+
+.btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.5);
+  border-radius: 3px;
 }

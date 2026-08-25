@@ -1,0 +1,190 @@
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+
+.card {
+  border: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+}
+
+.cardTop {
+  padding: 0 0 14px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border); /* Inside divider line */
+}
+
+.cardIcon {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  background: var(--surface-alt);
+}
+
+.cardBody {
+  padding: 16px 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cardTitle {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.3;
+}
+
+.cardDesc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.artifacts {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--border); /* Inside divider line */
+}
+
+.artifactsLabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.artifactList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.artifact {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.artifact svg {
+  color: #22c55e;
+  flex-shrink: 0;
+}
+
+.cardFooter {
+  padding: 14px 0 0 0;
+  border-top: 1px solid var(--border); /* Inside divider line */
+}
+
+.githubBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffffff;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  font-size: 0.825rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: all var(--transition);
+}
+
+.githubBtn:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+/* MORE PROJECTS ON GITHUB - NO BORDER, ANIMATED UNDERLINE LINK */
+.moreWrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.moreBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border: none;
+  background: transparent;
+  color: var(--primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  position: relative;
+  transition: color var(--transition);
+}
+
+.moreText {
+  position: relative;
+}
+
+.moreText::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.moreBtn:hover {
+  color: var(--accent);
+}
+
+.moreBtn:hover .moreText::after {
+  width: 100%;
+}
+
+.moreBtn:hover .arrowIcon {
+  transform: translateX(6px);
+  color: var(--accent);
+}
+
+.arrowIcon {
+  transition: transform 0.3s ease, color 0.3s ease;
+  color: var(--text-muted);
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
