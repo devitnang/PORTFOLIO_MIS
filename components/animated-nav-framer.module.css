@@ -103,3 +103,57 @@
   pointer-events: none;
   color: var(--text, #374151);
 }
+
+/* ============================================================
+   MOBILE RESPONSIVE MEDIA QUERIES
+   ============================================================ */
+@media (max-width: 640px) {
+  .navWrapper {
+    top: 14px;
+    width: 94%;
+    max-width: 440px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .navContainer {
+    height: 42px;
+  }
+
+  .logo {
+    padding-left: 12px;
+    padding-right: 4px;
+  }
+
+  .linksWrapper {
+    padding-right: 8px;
+    gap: 2px;
+  }
+
+  .navLink {
+    font-size: 0.78rem;
+    padding: 4px 8px;
+  }
+
+  .separator {
+    margin: 0 2px;
+    height: 16px;
+  }
+
+  .themeBtn {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (max-width: 400px) {
+  .navLink {
+    font-size: 0.72rem;
+    padding: 4px 5px;
+  }
+
+  .logo {
+    padding-left: 8px;
+    padding-right: 2px;
+  }
+}
