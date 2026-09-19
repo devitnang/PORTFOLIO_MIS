@@ -10,6 +10,17 @@ const dbSkills = [
 
 const toolSkills = [
   {
+    name: "Flutter",
+    icon: (
+      <svg viewBox="0 0 256 317" width="24" height="24">
+        <path fill="#47C5FB" d="M158 0 0 158l49 48L255 0zM157 145l-85 85 49 50 49-49 85-86z" />
+        <path fill="#00569E" d="m121 280 37 37h97l-85-86z" />
+        <path fill="#00B5F8" d="m72 230 48-48 50 49-49 49z" />
+      </svg>
+    ),
+    desc: "Cross-Platform Mobile App Development",
+  },
+  {
     name: "Figma",
     icon: (
       <svg viewBox="0 0 38 57" fill="none" width="24" height="24">
@@ -124,7 +135,7 @@ export default function Skills() {
               <div className={styles.techSection}>
                 <div className={styles.techLabel}>Technical Skills</div>
                 <div className={styles.techTags}>
-                  {["System Analysis", "ERD Design", "DFD", "SQL Queries", "Data Modeling", "Business Analysis", "Excel & Google Sheets"].map(
+                  {["System Analysis", "ERD Design", "DFD", "SQL Queries", "Data Modeling", "Business Analysis", "Flutter", "Excel & Google Sheets"].map(
                     (t) => (
                       <span key={t} className={styles.techTag}>{t}</span>
                     )

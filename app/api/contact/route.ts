@@ -69,13 +69,18 @@ export async function POST(req: NextRequest) {
       `📌 <b>Status:</b> New Message`;
 
     if (!token || !chatId) {
-      // Dev mode fallback
-      console.log("📩 Contact Form Submission:\n" + text);
-      return NextResponse.json({ success: true });
+      console.warn("⚠️ TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID is missing in environment variables.");
+      console.log("📩 Contact Form Submission (Console fallback):\n" + text);
+      return NextResponse.json({
+        success: false,
+        error: "Telegram bot is not configured on the server (missing token or chat ID)."
+      }, { status: 500 });
     }
 
     const telegramUrl = `https://api.telegram.org/bot${token}/sendMessage`;
-    const tgRes = await fetch(telegramUrl, {
+
+    // 1. Attempt sending with HTML formatting
+    let tgRes = await fetch(telegramUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -85,10 +90,46 @@ export async function POST(req: NextRequest) {
       }),
     });
 
+    // 2. If HTML formatting fails, fallback to clean plain text
     if (!tgRes.ok) {
-      const err = await tgRes.text();
-      console.error("Telegram API error:", err);
-      return NextResponse.json({ success: false, error: "Failed to send message." }, { status: 500 });
+      const plainText =
+        `📫 New Portfolio Message\n\n` +
+        `👤 Name: ${fullname.trim()}\n` +
+        `📧 Email: ${email.trim()}\n\n` +
+        `💬 Message:\n${trimmedMsg}\n\n` +
+        `🕒 Received: ${formattedDate}\n` +
+        `🌐 Source: Portfolio Contact Form`;
+
+      tgRes = await fetch(telegramUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: chatId,
+          text: plainText,
+        }),
+      });
+    }
+
+    // 3. Handle persistent Telegram API failure with specific diagnostic info
+    if (!tgRes.ok) {
+      const errText = await tgRes.text();
+      console.error("❌ Telegram API error:", errText);
+
+      let userError = "Failed to send message.";
+      try {
+        const errJson = JSON.parse(errText);
+        if (errJson.error_code === 401) {
+          userError = "Telegram bot token is invalid or unauthorized. Please verify your bot token in .env.local.";
+        } else if (errJson.error_code === 400 && errJson.description?.includes("chat not found")) {
+          userError = "Telegram chat not found. Please message and start your bot in Telegram first (/start).";
+        } else if (errJson.error_code === 403) {
+          userError = "Telegram bot was blocked or has not been started. Please open the bot in Telegram and press Start.";
+        }
+      } catch {
+        // use default userError
+      }
+
+      return NextResponse.json({ success: false, error: userError }, { status: 500 });
     }
 
     return NextResponse.json({ success: true });

@@ -17,6 +17,7 @@
 .left {
   display: flex;
   align-items: center;
+  flex-wrap: wrap; /* ✅ Fixed: prevents overflow on tiny screens */
   gap: 8px;
   font-size: 0.875rem;
 }

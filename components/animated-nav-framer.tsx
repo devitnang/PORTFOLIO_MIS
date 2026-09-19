@@ -1,8 +1,9 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import { motion, useScroll, useMotionValueEvent, Variants } from "framer-motion";
-import { Navigation, Menu, Sun, Moon } from "lucide-react";
+import { Menu, Sun, Moon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import styles from "./animated-nav-framer.module.css";
 
@@ -146,8 +147,16 @@ export function AnimatedNavFramer() {
         <motion.div
           variants={logoVariants}
           className={styles.logo}
+          title="Devit NANG"
         >
-          <Navigation className="h-5 w-5" />
+          <Image
+            src="/D.png"
+            alt="Devit NANG Logo"
+            width={24}
+            height={24}
+            style={{ width: "24px", height: "24px", objectFit: "contain" }}
+            priority
+          />
         </motion.div>
 
         <motion.div

@@ -117,6 +117,12 @@
   text-align: center;
   line-height: 1.5;
   letter-spacing: -0.01em;
+  display: flex;          /* ✅ Fixed: allows wrapping on tiny screens */
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0;
+  word-break: break-word;
 }
 
 .subTitleBold {
@@ -147,5 +153,14 @@
   }
   .subtitleRow {
     font-size: 1rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .nameText {
+    font-size: 1.4rem;
+  }
+  .subtitleRow {
+    font-size: 0.9rem;
   }
 }

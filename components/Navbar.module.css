@@ -124,7 +124,7 @@
     top: 68px;
     left: 0;
     right: 0;
-    background: #fff;
+    background: var(--bg); /* ✅ Fixed: was hardcoded #fff — now respects dark mode */
     flex-direction: column;
     align-items: stretch;
     padding: 16px 24px 24px;

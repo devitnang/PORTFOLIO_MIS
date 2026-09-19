@@ -120,7 +120,7 @@
   line-height: 1.5;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 768px) { /* ✅ Fixed: was 900px — now collapses at tablet breakpoint */
   .grid {
     grid-template-columns: 1fr;
     gap: 36px;

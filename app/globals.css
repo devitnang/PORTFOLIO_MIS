@@ -99,6 +99,12 @@ ul {
   padding: 0 24px;
 }
 
+@media (max-width: 480px) {
+  .container {
+    padding: 0 16px; /* ✅ Fixed: tighter padding on small phones */
+  }
+}
+
 .section {
   padding: 72px 0;
   border-bottom: 1px solid var(--border);
@@ -181,4 +187,51 @@ ul {
 ::-webkit-scrollbar-thumb {
   background: rgba(156, 163, 175, 0.5);
   border-radius: 3px;
+}
+
+/* ============================================================
+   GLOBAL TABLE — INLINE LINES ONLY (NO OUTER BORDER)
+   ============================================================ */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  border: none;
+}
+
+table,
+thead,
+tbody,
+tfoot,
+tr {
+  border-left: none;
+  border-right: none;
+}
+
+thead tr {
+  border-top: none;
+}
+
+th,
+td {
+  border: none;
+  border-bottom: 1px solid var(--border);
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+th {
+  font-weight: 600;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: var(--surface-alt);
 }
