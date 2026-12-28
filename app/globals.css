@@ -61,6 +61,7 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: clip;
 }
 
 body {
@@ -70,6 +71,7 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.4s ease, color 0.4s ease;
+  overflow-x: clip;
 }
 
 @media (max-width: 640px) {
@@ -114,6 +116,7 @@ ul {
 .section {
   padding: 72px 0;
   border-bottom: 1px solid var(--border);
+  overflow-x: clip;
 }
 
 main > .section:last-of-type {

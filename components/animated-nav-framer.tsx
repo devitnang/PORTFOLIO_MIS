@@ -110,8 +110,8 @@ const logoVariants: Variants = {
 };
 
 const itemVariants: Variants = {
-  expanded: { opacity: 1, x: 0, scale: 1, transition: { type: "spring", damping: 15 } },
-  collapsed: { opacity: 0, x: -20, scale: 0.95, transition: { duration: 0.2 } },
+  expanded: { opacity: 1, scale: 1, transition: { type: "spring", damping: 18, stiffness: 280 } },
+  collapsed: { opacity: 0, scale: 0.92, transition: { duration: 0.18 } },
 };
 
 const collapsedIconVariants: Variants = {

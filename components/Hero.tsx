@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect, useId } from "react";
-import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
+import LoadingImage from "./LoadingImage";
 import styles from "./Hero.module.css";
 
 const socialLinks = [
@@ -135,7 +135,9 @@ export default function Hero() {
                   transition={currentVariant.transition}
                   className={styles.motionImgWrap}
                 >
-                  <Image
+                  <LoadingImage
+                    key={profileImages[activeIdx]}
+                    variant="avatar"
                     src={profileImages[activeIdx]}
                     alt="Devit NANG"
                     width={96}

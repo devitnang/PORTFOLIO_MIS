@@ -5,6 +5,10 @@
   align-items: start;
 }
 
+.grid > * {
+  min-width: 0;
+}
+
 /* ---- INFO TABLE (NO OUTER BORDER, ONLY INSIDE LINES) ---- */
 .infoCard {
   margin-bottom: 24px;
@@ -33,12 +37,15 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
   min-width: 90px;
+  flex-shrink: 0;
 }
 
 .infoValue {
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--text);
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .infoLink {
@@ -46,6 +53,8 @@
   font-weight: 500;
   color: var(--accent);
   text-decoration: none;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .infoLink:hover {

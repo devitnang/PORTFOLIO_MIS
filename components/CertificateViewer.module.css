@@ -1,5 +1,6 @@
 .pageSection {
   min-height: calc(100vh - 140px);
+  min-height: calc(100svh - 140px);
   display: flex;
   align-items: center;
   padding: 120px 0 80px;
@@ -187,6 +188,7 @@
   position: relative;
   z-index: 1;
   width: min(92vw, 1080px, calc((100vh - 186px) * 4 / 3));
+  width: min(92vw, 1080px, calc((100dvh - 186px) * 4 / 3));
   aspect-ratio: 4 / 3;
   cursor: pointer;
   touch-action: none;

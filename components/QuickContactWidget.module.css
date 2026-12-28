@@ -1,0 +1,216 @@
+.wrapper {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 9998;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.wrapper > * {
+  pointer-events: auto;
+}
+
+.iconStack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.itemRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---- FLOATING SOCIAL NAME TOOLTIP (HOVER / FOCUS / HOLD) ---- */
+.tooltip {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 0;
+  bottom: 0;
+  margin: auto 0;
+  height: fit-content;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  border: 1px solid var(--nav-border);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--primary);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow:
+    0 8px 20px -6px rgba(10, 31, 68, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+:global([data-theme="dark"]) .tooltip {
+  background: rgba(9, 13, 22, 0.92);
+  color: #f8fafc;
+  box-shadow:
+    0 10px 24px -6px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* ---- FLOATING ICON BUTTONS (SYNCED WITH MENU BAR PILL) ---- */
+.iconBtn {
+  width: 46px;
+  height: 46px;
+  border-radius: 9999px;
+  border: 1px solid var(--nav-border);
+  background: var(--nav-bg);
+  color: var(--nav-text);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow:
+    0 10px 26px -8px rgba(10, 31, 68, 0.2),
+    0 2px 6px rgba(10, 31, 68, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease;
+}
+
+:global([data-theme="dark"]) .iconBtn {
+  background: rgba(9, 13, 22, 0.84);
+  box-shadow:
+    0 12px 28px -8px rgba(0, 0, 0, 0.6),
+    0 2px 8px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.iconBtn:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+:global([data-theme="dark"]) .iconBtn:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.iconBtn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---- MAIN TRIGGER BUTTON ---- */
+.fab {
+  width: 52px;
+  height: 52px;
+  border-radius: 9999px;
+  border: 1px solid var(--nav-border);
+  background: var(--nav-bg);
+  color: var(--accent);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow:
+    0 12px 30px -10px rgba(10, 31, 68, 0.22),
+    0 2px 8px rgba(10, 31, 68, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+:global([data-theme="dark"]) .fab {
+  background: rgba(9, 13, 22, 0.84);
+  box-shadow:
+    0 14px 32px -10px rgba(0, 0, 0, 0.65),
+    0 2px 10px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.fab:hover,
+.fabOpen {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+:global([data-theme="dark"]) .fab:hover,
+:global([data-theme="dark"]) .fabOpen {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.fab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.fabIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---- MOBILE: FLOAT CLEANLY ABOVE LIQUID GLASS TAB BAR ---- */
+@media (max-width: 640px) {
+  .wrapper {
+    right: 16px;
+    bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+    gap: 8px;
+  }
+
+  .iconStack {
+    gap: 8px;
+  }
+
+  .iconBtn {
+    width: 42px;
+    height: 42px;
+  }
+
+  .fab {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+@media (max-width: 360px) {
+  .wrapper {
+    right: 12px;
+    gap: 6px;
+  }
+
+  .iconStack {
+    gap: 6px;
+  }
+
+  .iconBtn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .fab {
+    width: 44px;
+    height: 44px;
+  }
+}

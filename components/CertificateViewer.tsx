@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
-import Image from "next/image";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   Eye,
@@ -14,6 +13,7 @@ import {
   ZoomOut,
 } from "lucide-react";
 import ScrollReveal from "./ScrollReveal";
+import LoadingImage from "./LoadingImage";
 import styles from "./CertificateViewer.module.css";
 
 interface CertificateSide {
@@ -507,13 +507,15 @@ export default function CertificateViewer({
                           transition={{ duration: 0.2 }}
                           className={styles.faceInner}
                         >
-                          <Image
+                          <LoadingImage
+                            key={activeSide.id}
                             src={activeSide.src}
                             alt={activeSide.alt}
                             width={activeSide.width}
                             height={activeSide.height}
                             sizes="(max-width: 768px) 1920px, 95vw"
                             className={styles.lightboxImage}
+                            loaderLabel="Loading certificate..."
                             draggable={false}
                             priority
                           />
@@ -533,13 +535,14 @@ export default function CertificateViewer({
                     >
                       {/* Front face */}
                       <div className={`${styles.flipFace} ${styles.flipFront}`}>
-                        <Image
+                        <LoadingImage
                           src={certificateSides[0].src}
                           alt={certificateSides[0].alt}
                           width={certificateSides[0].width}
                           height={certificateSides[0].height}
                           sizes="(max-width: 768px) 1920px, 95vw"
                           className={styles.lightboxImage}
+                          loaderLabel="Loading front..."
                           draggable={false}
                           priority
                         />
@@ -559,13 +562,14 @@ export default function CertificateViewer({
 
                       {/* Back face */}
                       <div className={`${styles.flipFace} ${styles.flipBack}`}>
-                        <Image
+                        <LoadingImage
                           src={certificateSides[1].src}
                           alt={certificateSides[1].alt}
                           width={certificateSides[1].width}
                           height={certificateSides[1].height}
                           sizes="(max-width: 768px) 1920px, 95vw"
                           className={styles.lightboxImage}
+                          loaderLabel="Loading back..."
                           draggable={false}
                           priority
                         />
