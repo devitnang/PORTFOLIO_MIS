@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useId } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import styles from "./Hero.module.css";
@@ -44,7 +44,7 @@ const socialLinks = [
   },
 ];
 
-const profileImages = ["/profile.jpg", "/profile.png"];
+const profileImages = ["/profile.jpg", "/nangdevit.jpg"];
 
 import { TargetAndTransition } from "framer-motion";
 
@@ -81,6 +81,7 @@ const animationVariants: {
 export default function Hero() {
   const [activeIdx, setActiveIdx] = useState(0);
   const [animStyleIdx, setAnimStyleIdx] = useState(0);
+  const badgeClipId = useId();
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -156,13 +157,34 @@ export default function Hero() {
               transition={{ duration: 0.6, ease: "easeOut", delay: 0.25 }}
             >
               <h1 className={styles.nameText}>Devit NANG</h1>
-              {/* Verified Blue Badge Icon */}
+              {/* Verified Blue Badge Icon with looping light sweep */}
               <span className={styles.verifiedIcon} title="Verified Profile">
-                <svg viewBox="0 0 24 24" width="20" height="20">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <defs>
+                    <clipPath id={badgeClipId}>
+                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" />
+                    </clipPath>
+                    <linearGradient id={`${badgeClipId}-shine`} x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor="rgba(255,255,255,0)" />
+                      <stop offset="45%" stopColor="rgba(255,255,255,0.75)" />
+                      <stop offset="55%" stopColor="rgba(255,255,255,0.9)" />
+                      <stop offset="100%" stopColor="rgba(255,255,255,0)" />
+                    </linearGradient>
+                  </defs>
                   <path
                     d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
                     fill="#1d9bf0"
                   />
+                  <g clipPath={`url(#${badgeClipId})`}>
+                    <rect
+                      x="0"
+                      y="-4"
+                      width="10"
+                      height="32"
+                      fill={`url(#${badgeClipId}-shine)`}
+                      className={styles.verifiedShine}
+                    />
+                  </g>
                 </svg>
               </span>
             </motion.div>

@@ -68,7 +68,7 @@ export default function Footer() {
       </div>
 
       <div className={`container ${styles.bottom}`}>
-        <p>© {year} Devit NANG. Built with Next.js · Deployed on Vercel</p>
+        <p>© {year} Devit NANG.</p>
       </div>
     </footer>
   );

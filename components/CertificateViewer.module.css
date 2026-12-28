@@ -1,0 +1,464 @@
+.pageSection {
+  min-height: calc(100vh - 140px);
+  display: flex;
+  align-items: center;
+  padding: 120px 0 80px;
+}
+
+.inner {
+  width: 100%;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 8px;
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.25s ease;
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.rowEmbedded {
+  margin-top: 28px;
+}
+
+.row:hover {
+  background: var(--surface-alt);
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--primary);
+  line-height: 1.5;
+}
+
+.eyeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.eyeBtn:hover {
+  color: var(--accent);
+  background: var(--nav-hover-bg);
+}
+
+.eyeBtn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---- LIGHTBOX & 3D FLIP STAGE ---- */
+.lightboxBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 16px;
+  gap: 14px;
+}
+
+:global([data-theme="dark"]) .lightboxBackdrop {
+  background: rgba(9, 13, 22, 0.9);
+}
+
+.lightboxBar {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  max-width: calc(100vw - 32px);
+  padding: 0 8px 0 18px;
+  border-radius: 9999px;
+  border: 1px solid var(--nav-border);
+  background: var(--nav-bg);
+  box-shadow:
+    0 10px 30px -10px rgba(0, 0, 0, 0.12),
+    0 0 0 1px rgba(255, 255, 255, 0.15) inset;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  color: var(--nav-text);
+  white-space: nowrap;
+}
+
+:global([data-theme="dark"]) .lightboxBar {
+  background: rgba(9, 13, 22, 0.8);
+  box-shadow:
+    0 12px 32px -10px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+}
+
+.lightboxStatus {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.lightboxTitle {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--primary);
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
+.separator {
+  width: 1px;
+  height: 18px;
+  background: var(--border);
+  margin: 0 8px;
+  opacity: 0.8;
+  flex-shrink: 0;
+}
+
+.lightboxControls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.lightboxBtn {
+  height: 34px;
+  min-width: 34px;
+  padding: 0 6px;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  color: var(--nav-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.lightboxBtn:hover {
+  color: var(--accent);
+  background: var(--nav-hover-bg);
+}
+
+.lightboxBtn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.flipActionBtn {
+  padding: 0 12px;
+}
+
+.flipIconSpin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flipBtnLabel {
+  line-height: 1;
+}
+
+.flipStage {
+  position: relative;
+  z-index: 1;
+  width: min(92vw, 1080px, calc((100vh - 186px) * 4 / 3));
+  aspect-ratio: 4 / 3;
+  cursor: pointer;
+  touch-action: none;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.flipStageZoomed {
+  cursor: grab;
+}
+
+.flipStageZoomed:active {
+  cursor: grabbing;
+}
+
+.flipStage:focus-visible .flipCard,
+.flipStage:focus-visible .reducedMotionCard {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+}
+
+.zoomLayer {
+  width: 100%;
+  height: 100%;
+  transform-origin: center center;
+  will-change: transform;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zoomLayerInstant {
+  transition: none;
+}
+
+.perspectiveBox {
+  width: 100%;
+  height: 100%;
+  perspective: 1800px;
+}
+
+.flipCard {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  will-change: transform;
+  border-radius: var(--radius);
+}
+
+.flipFace {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius);
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow:
+    0 24px 60px -16px rgba(10, 31, 68, 0.24),
+    0 8px 24px rgba(10, 31, 68, 0.1),
+    0 0 0 1px rgba(15, 23, 42, 0.08);
+  background: #ffffff;
+}
+
+:global([data-theme="dark"]) .flipFace {
+  box-shadow:
+    0 28px 70px -16px rgba(0, 0, 0, 0.65),
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.12);
+  background: #111827;
+}
+
+.flipFront {
+  transform: rotateY(0deg) translateZ(1px);
+}
+
+.flipBack {
+  transform: rotateY(180deg) translateZ(1px);
+}
+
+.reducedMotionCard {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow:
+    0 24px 60px -16px rgba(10, 31, 68, 0.24),
+    0 0 0 1px rgba(15, 23, 42, 0.08);
+}
+
+:global([data-theme="dark"]) .reducedMotionCard {
+  background: #111827;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.faceInner {
+  width: 100%;
+  height: 100%;
+}
+
+.lightboxImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.sheenOverlay {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: 65%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.38) 50%,
+    transparent 100%
+  );
+  mix-blend-mode: soft-light;
+}
+
+/* ---- BOTTOM ZOOM CONTROLS & HINT ---- */
+.bottomControls {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.zoomBar {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  border-radius: 9999px;
+  border: 1px solid var(--nav-border);
+  background: var(--nav-bg);
+  box-shadow:
+    0 10px 30px -10px rgba(0, 0, 0, 0.12),
+    0 0 0 1px rgba(255, 255, 255, 0.15) inset;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  padding: 0 4px;
+  gap: 2px;
+}
+
+:global([data-theme="dark"]) .zoomBar {
+  background: rgba(9, 13, 22, 0.8);
+  box-shadow:
+    0 12px 32px -10px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+}
+
+.zoomBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  color: var(--nav-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.zoomBtn:hover:not(:disabled) {
+  background: var(--nav-hover-bg);
+  color: var(--accent);
+}
+
+.zoomBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.zoomPercentBtn {
+  min-width: 52px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  color: var(--primary);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.zoomPercentBtn:hover {
+  background: var(--nav-hover-bg);
+  color: var(--accent);
+}
+
+.flipHint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  letter-spacing: 0.01em;
+  text-align: center;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  border: 1px solid var(--nav-border);
+  background: var(--nav-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+:global([data-theme="dark"]) .flipHint {
+  background: rgba(9, 13, 22, 0.8);
+}
+
+.hintMobile {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .pageSection {
+    padding: 96px 0 64px;
+  }
+
+  .lightboxBar {
+    height: 44px;
+    padding: 0 6px 0 14px;
+  }
+
+  .lightboxTitle {
+    font-size: 0.8rem;
+  }
+
+  .separator {
+    margin: 0 5px;
+    height: 16px;
+  }
+
+  .lightboxBtn {
+    height: 30px;
+    min-width: 30px;
+    padding: 0 4px;
+  }
+
+  .title {
+    font-size: 0.92rem;
+  }
+
+  .flipBtnLabel {
+    display: none;
+  }
+
+  .flipActionBtn {
+    padding: 0 6px;
+  }
+
+  .flipHint {
+    font-size: 0.74rem;
+  }
+
+  .hintDesktop {
+    display: none;
+  }
+
+  .hintMobile {
+    display: inline;
+  }
+}

@@ -6,10 +6,10 @@ const careerPaths = [
     title: "System Analyst",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="24" height="24">
-        <circle cx="11" cy="11" r="8"/>
-        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-        <line x1="11" y1="8" x2="11" y2="14"/>
-        <line x1="8" y1="11" x2="14" y2="11"/>
+        <circle cx="11" cy="11" r="8" />
+        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        <line x1="11" y1="8" x2="11" y2="14" />
+        <line x1="8" y1="11" x2="14" y2="11" />
       </svg>
     ),
     desc: "Analyze and design information systems to meet business needs.",
@@ -26,23 +26,12 @@ const careerPaths = [
     desc: "Advise organizations on technology strategies and solutions.",
   },
   {
-    title: "Data Analyst",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="24" height="24">
-        <line x1="18" y1="20" x2="18" y2="10"/>
-        <line x1="12" y1="20" x2="12" y2="4"/>
-        <line x1="6" y1="20" x2="6" y2="14"/>
-      </svg>
-    ),
-    desc: "Transform raw data into actionable business insights.",
-  },
-  {
     title: "Database Administrator",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="24" height="24">
-        <ellipse cx="12" cy="5" rx="9" ry="3"/>
-        <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
-        <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+        <ellipse cx="12" cy="5" rx="9" ry="3" />
+        <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+        <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
       </svg>
     ),
     desc: "Design, implement, and maintain database systems.",
@@ -92,7 +81,7 @@ export default function About() {
                 </div>
                 <div className={styles.infoRow}>
                   <span className={styles.infoLabel}>Year</span>
-                  <span className={styles.infoValue}>Year 4, Semester 1</span>
+                  <span className={styles.infoValue}>Year 4, Semester 2</span>
                 </div>
                 <div className={styles.infoRow}>
                   <span className={styles.infoLabel}>GitHub</span>
@@ -123,11 +112,6 @@ export default function About() {
                 for leveraging technology to solve real-world business problems. My
                 academic journey has equipped me with hands-on experience in system
                 analysis, database design, and information systems development.
-              </p>
-              <p className={styles.bioText}>
-                I enjoy designing efficient data architectures, creating clear system
-                documentation (ERDs, DFDs), and working collaboratively on
-                projects that make an impact.
               </p>
             </div>
           </ScrollReveal>

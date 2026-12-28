@@ -155,10 +155,6 @@ export default function Contact() {
           <ScrollReveal direction="right" delay={0.1}>
             <div className={styles.info}>
               <h3 className={styles.infoTitle}>Let&apos;s Connect</h3>
-              <p className={styles.infoText}>
-                I&apos;m open to internship opportunities, project collaborations, and general
-                conversations about MIS and technology. Feel free to reach out!
-              </p>
               <div className={styles.contactList}>
                 <a
                   href="https://github.com/devitnang"
@@ -318,13 +314,6 @@ export default function Contact() {
                   </>
                 )}
               </button>
-
-              <p className={styles.telegramNote}>
-                <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
-                  <path d="M11.944 0A12 12 0 1 0 24 12 12 12 0 0 0 11.944 0zm5.78 8.275-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.46c.537-.194 1.006.131.833.94z" />
-                </svg>
-                Messages are delivered via Telegram bot.
-              </p>
             </form>
           </ScrollReveal>
         </div>

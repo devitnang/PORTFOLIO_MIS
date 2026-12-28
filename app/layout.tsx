@@ -4,8 +4,8 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Devit NANG | MIS Portfolio",
   description:
-    "Personal portfolio of Devit NANG – MIS Student at SETEC Institute, Year 4. Aspiring System Analyst, IT Consultant, Data Analyst, and Database Administrator.",
-  keywords: ["MIS", "portfolio", "SETEC", "system analyst", "data analyst", "Cambodia"],
+    "Personal portfolio of Devit NANG – MIS Student at SETEC Institute, Year 4. Aspiring System Analyst, IT Consultant, and Database Administrator.",
+  keywords: ["MIS", "portfolio", "SETEC", "system analyst", "Cambodia"],
   icons: {
     icon: [
       { url: "/D.ico" },

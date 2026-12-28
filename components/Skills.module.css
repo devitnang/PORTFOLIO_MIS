@@ -51,8 +51,25 @@
 
 .dbTop {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
+}
+
+.dbLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dbIcon {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  flex-shrink: 0;
 }
 
 .dbName {
@@ -65,17 +82,19 @@
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .barBg {
   height: 5px;
-  background: var(--surface-alt);
+  background: rgba(156, 163, 175, 0.22);
   border-radius: 100px;
   overflow: hidden;
 }
 
 .barFill {
   height: 100%;
+  background: var(--accent);
   border-radius: 100px;
   transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
 }

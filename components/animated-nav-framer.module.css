@@ -17,6 +17,8 @@
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   height: 48px;
+  min-width: 48px;
+  flex-shrink: 0;
   position: relative;
   box-sizing: border-box;
   transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
@@ -45,7 +47,7 @@
   white-space: nowrap;
 }
 
-.linksWrapper.pointerNone {
+.pointerNone {
   pointer-events: none;
 }
 
@@ -60,9 +62,15 @@
   display: inline-block;
 }
 
-.navLink:hover {
+.navLink:hover,
+.activeLink {
   color: var(--accent, #1a5fe8);
   background: var(--nav-hover-bg, rgba(26, 95, 232, 0.08));
+}
+
+.logoLink {
+  display: inline-flex;
+  align-items: center;
 }
 
 .separator {
@@ -105,55 +113,58 @@
 }
 
 /* ============================================================
-   MOBILE RESPONSIVE MEDIA QUERIES
+   MOBILE LIQUID GLASS TAB BAR + THEME BUTTON
    ============================================================ */
-@media (max-width: 640px) {
-  .navWrapper {
-    top: 14px;
-    width: 94%;
-    max-width: 440px;
-    display: flex;
-    justify-content: center;
-  }
-
-  .navContainer {
-    height: 42px;
-  }
-
-  .logo {
-    padding-left: 12px;
-    padding-right: 4px;
-  }
-
-  .linksWrapper {
-    padding-right: 8px;
-    gap: 2px;
-  }
-
-  .navLink {
-    font-size: 0.78rem;
-    padding: 4px 8px;
-  }
-
-  .separator {
-    margin: 0 2px;
-    height: 16px;
-  }
-
-  .themeBtn {
-    width: 28px;
-    height: 28px;
-  }
+.mobileTabBarWrap {
+  display: none;
 }
 
-@media (max-width: 400px) {
-  .navLink {
-    font-size: 0.72rem;
-    padding: 4px 5px;
+.mobileThemeBtn {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .navWrapper {
+    display: none;
   }
 
-  .logo {
-    padding-left: 8px;
-    padding-right: 2px;
+  .mobileThemeBtn {
+    position: fixed;
+    top: 14px;
+    right: 16px;
+    z-index: 9999;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 9999px;
+    border: 1px solid var(--nav-border, rgba(156, 163, 175, 0.4));
+    background: var(--nav-bg, rgba(255, 255, 255, 0.72));
+    color: var(--nav-text, #4b5563);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.3s ease, border-color 0.3s ease;
+  }
+
+  .mobileThemeBtn:hover {
+    color: var(--accent, #1a5fe8);
+  }
+
+  .mobileTabBarWrap {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .mobileTabBarWrap > * {
+    pointer-events: auto;
   }
 }
