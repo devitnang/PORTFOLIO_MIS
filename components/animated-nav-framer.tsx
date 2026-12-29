@@ -57,6 +57,27 @@ const mobileTabItems: LiquidGlassTabItem[] = [
         <path d="M3.5 6.5A2.5 2.5 0 0 1 6 4h3.59a2 2 0 0 1 1.41.59l1.2 1.2a1 1 0 0 0 .71.29H18a2.5 2.5 0 0 1 2.5 2.5v8.92A2.5 2.5 0 0 1 18 20H6a2.5 2.5 0 0 1-2.5-2.5v-11Z" />
       </svg>
     ),
+    subItems: [
+      {
+        id: "projects",
+        label: "Projects",
+        icon: (
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          </svg>
+        ),
+      },
+      {
+        id: "certificate",
+        label: "Certificate",
+        icon: (
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8.5" r="5" />
+            <path d="m8.8 13.1-1.3 7.4 4.5-2.4 4.5 2.4-1.3-7.4" />
+          </svg>
+        ),
+      },
+    ],
   },
   {
     id: "contact",
@@ -71,6 +92,7 @@ const mobileTabItems: LiquidGlassTabItem[] = [
 ];
 
 const HOME_SECTION_IDS = ["home", "about", "skills", "projects", "contact"];
+const HOME_SUB_IDS = ["home", "about", "skills", "projects", "certificate", "contact"];
 
 const EXPAND_SCROLL_THRESHOLD = 80;
 
@@ -134,7 +156,9 @@ export function AnimatedNavFramer() {
   const [isExpanded, setExpanded] = React.useState(true);
   const [theme, setTheme] = React.useState<"light" | "dark">("light");
   const [homeSection, setHomeSection] = React.useState("home");
+  const [homeSubSection, setHomeSubSection] = React.useState("home");
   const activeMobileId = pathname === "/certificate" ? "projects" : homeSection;
+  const activeMobileSubId = pathname === "/certificate" ? "certificate" : homeSubSection;
   const scrollLockUntilRef = React.useRef(0);
 
   React.useEffect(() => {
@@ -159,6 +183,9 @@ export function AnimatedNavFramer() {
     const elements = HOME_SECTION_IDS.map((id) => document.getElementById(id)).filter(
       (el): el is HTMLElement => el !== null
     );
+    const subElements = HOME_SUB_IDS.map((id) => document.getElementById(id)).filter(
+      (el): el is HTMLElement => el !== null
+    );
     if (elements.length === 0) return;
 
     let ticking = false;
@@ -174,6 +201,14 @@ export function AnimatedNavFramer() {
         }
       }
       setHomeSection(activeId);
+
+      let subId = subElements[0]?.id ?? activeId;
+      for (const el of subElements) {
+        if (el.getBoundingClientRect().top <= probeY) {
+          subId = el.id;
+        }
+      }
+      setHomeSubSection(subId);
     };
 
     const onScroll = () => {
@@ -191,7 +226,8 @@ export function AnimatedNavFramer() {
   const handleMobileTabChange = (id: string) => {
     if (pathname === "/") {
       scrollLockUntilRef.current = Date.now() + 800;
-      setHomeSection(id);
+      setHomeSubSection(id);
+      setHomeSection(id === "certificate" ? "projects" : id);
       const target = document.getElementById(id);
       if (target) {
         target.scrollIntoView({ behavior: "smooth" });
@@ -372,6 +408,7 @@ export function AnimatedNavFramer() {
         <LiquidGlassTabBar
           items={mobileTabItems}
           value={activeMobileId}
+          activeSubId={activeMobileSubId}
           onChange={handleMobileTabChange}
         />
       </nav>

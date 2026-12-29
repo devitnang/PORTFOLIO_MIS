@@ -75,13 +75,13 @@ export default function Projects() {
             My <span>Projects</span>
           </h2>
           <div className="title-divider" />
-          <p className="section-subtitle">System analysis, mobile & software development projects</p>
         </ScrollReveal>
 
         <div className={styles.grid}>
           {projects.map((proj, idx) => (
-            <ScrollReveal key={proj.title} direction="up" delay={idx * 0.15}>
-              <div className={styles.card}>
+            <div key={proj.title} className={styles.cell}>
+              <ScrollReveal direction="up" delay={idx * 0.15} className={styles.cellReveal}>
+                <div className={styles.card}>
                 <div className={styles.cardTop}>
                   <span className={styles.cardIcon}>{proj.icon}</span>
                   <div className={styles.tags}>
@@ -125,8 +125,9 @@ export default function Projects() {
                     View on GitHub
                   </a>
                 </div>
-              </div>
-            </ScrollReveal>
+                </div>
+              </ScrollReveal>
+            </div>
           ))}
         </div>
 

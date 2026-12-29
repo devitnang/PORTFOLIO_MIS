@@ -15,17 +15,6 @@ const careerPaths = [
     desc: "Analyze and design information systems to meet business needs.",
   },
   {
-    title: "IT Consultant",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="24" height="24">
-        <path d="M12 2a6 6 0 0 1 6 6c0 2.22-1.21 4.16-3 5.2V16a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-2.8C7.21 12.16 6 10.22 6 8a6 6 0 0 1 6-6z" />
-        <path d="M9 21h6" />
-        <path d="M10 18h4" />
-      </svg>
-    ),
-    desc: "Advise organizations on technology strategies and solutions.",
-  },
-  {
     title: "Database Administrator",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="24" height="24">
@@ -107,12 +96,12 @@ export default function About() {
                 </div>
               </div>
 
-              <p className={styles.bioText}>
-                I am a final-year MIS student at SETEC Institute with a strong passion
-                for leveraging technology to solve real-world business problems. My
-                academic journey has equipped me with hands-on experience in system
-                analysis, database design, and information systems development.
-              </p>
+                <p className={styles.bioText}>
+                  I am a final-year MIS student at SETEC Institute with a strong passion
+                  for leveraging technology to solve real-world business problems. My
+                  academic journey has equipped me with hands-on experience in system
+                  analysis, database design, and information systems development.
+                </p>
             </div>
           </ScrollReveal>
 
